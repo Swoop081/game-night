@@ -1,6 +1,6 @@
 /* =================== CAPTION THIS ===================
    A photo appears on the TV. Everyone writes a funny caption on their phone, then everyone votes for their favourite
-   (not their own). 100 points per vote, and the winning caption gets a 200 point bonus. 3 to 10 players. */
+   (not their own). 100 points per vote, and the winning caption gets a 200 point bonus. 3 to 20 players. */
 (function(){
 const CFG={rounds:5,write:45,vote:25,sets:["animals","bugs","fruitveg","objects","food","transport","landmarks","wonders","sports"]};
 try{const j=JSON.parse(localStorage.getItem("gn.ct")||"null");if(j)Object.assign(CFG,j);CFG.sets=(CFG.sets||[]).filter(x=>window.CATS&&CATS[x]);if(!CFG.sets.length)CFG.sets=["animals","objects","food"]}catch(e){}
@@ -78,7 +78,7 @@ function openSetup(){
       <li>A photo appears on the TV. <b>Write the funniest caption on your phone.</b></li>
       <li>Then all the captions show up <b>without names</b>. Vote for your favourite on your phone. You can't vote for your own.</li>
       <li><b>100 points per vote</b>, and the winning caption gets a <b>200 point bonus</b>.</li>
-      <li>3 to 10 players. Keep it fun and friendly!</li></ul></div>
+      <li>3 to 20 players. Keep it fun and friendly!</li></ul></div>
     <div class="field"><span class="eyebrow">Rounds</span><div class="seg" id="ctRoundsSeg"></div></div>
     <div class="field"><span class="eyebrow">Seconds to write</span><div class="seg" id="ctWriteSeg"></div></div>
     <div class="field"><span class="eyebrow">Photos</span><div class="pbgroups" id="ctSets"></div></div>
@@ -103,12 +103,12 @@ function endGame(){clearT();CT.phase="idle"}
 const chip=p=>{let a="";try{a=avatarSrc(p.slot)}catch(e){}return `<div class="ctp wait" id="ctP${p.slot}" style="--pc:${p.color}"><img alt="" src="${esc(a)}" onerror="this.outerHTML='<span class=ini>${esc((p.name||"?").charAt(0).toUpperCase())}</span>'"><span>${esc2(p.name)}</span><span class="pt"></span></div>`};
 
 async function startGame(){
-  const L=window.LINK&&LINK.pull?LINK.pull(3,10,{cpu:true}):null;
+  const L=window.LINK&&LINK.pull?LINK.pull(3,20,{cpu:true}):null;
   if(!L||L.length<3){
     openOverlay(`<span class="eyebrow">Caption This</span><h2>Need 3 players</h2><p class="score">Scan the join code with your phones${L&&L.length?` (${L.length} in so far)`:""}. CPU players count as players.</p><div class="row"><button class="btn" id="ctAddCpu">Add a CPU player</button><button class="btn gold" id="ctOk">OK</button></div>`);
     $("ctAddCpu").onclick=()=>{window.LINK&&LINK.addCpu&&LINK.addCpu();closeOverlay()};$("ctOk").onclick=closeOverlay;return;
   }
-  const list=L.slice(0,10).map((p,i)=>({name:p.name,color:DISTINCT[i%DISTINCT.length],slot:i,pid:p.pid,cpu:!!p.cpu}));
+  const list=L.slice(0,20).map((p,i)=>({name:p.name,color:DISTINCT[i%DISTINCT.length],slot:i,pid:p.pid,cpu:!!p.cpu}));
   show("ct");$("ctCount").textContent="";
   $("ctStage").innerHTML=`<div class="ctend"><div class="big">Loading photos…</div></div>`;
   await Promise.all(CFG.sets.map(id=>window.loadPhotos?loadPhotos(id):0));

@@ -1,6 +1,6 @@
 /* =================== ORDER THIS (fastest finger first) ===================
    Four things appear on the TV. Everyone taps them in the right order on their phone, as fast as they can.
-   Right order = 5 points, plus a speed bonus: 10 for the fastest down to 1. Up to 10 players. */
+   Right order = 5 points, plus a speed bonus: 10 for the fastest down to 1. Up to 20 players. */
 (function(){
 const POOLS=window.OT_POOLS||[];
 const CFG={rounds:8,secs:20};
@@ -94,7 +94,7 @@ function openSetup(){
       <li>Four things and a question appear on the TV: <b>closest to furthest, lowest to highest, earliest to latest, A to Z</b> and more.</li>
       <li>Everyone taps the four in the right order <b>on their phone</b>. Tap again to start over before you lock in.</li>
       <li>The right order scores <b>5 points</b>. The fastest also gets a <b>bonus: 10 for first, 9 for second</b>, down to 1.</li>
-      <li>Up to <b>10 players</b>. Most points after the last question wins.</li></ul></div>
+      <li>Up to <b>20 players</b>. Most points after the last question wins.</li></ul></div>
     <div class="field"><span class="eyebrow">Questions</span><div class="seg" id="otRoundsSeg"></div></div>
     <div class="field"><span class="eyebrow">Seconds per question</span><div class="seg" id="otSecsSeg"></div></div>
     <div class="field"><span class="eyebrow">Sound</span><div class="seg" id="otSoundSeg"></div></div>
@@ -138,12 +138,12 @@ const idxOfName=nm=>OT.opts.findIndex(o=>o[0]===nm);
 const answerIdx=()=>OT.order.map(o=>idxOfName(o[0]));
 
 function startGame(){
-  const L=window.LINK&&LINK.pull?LINK.pull(2,10,{cpu:true}):null;
+  const L=window.LINK&&LINK.pull?LINK.pull(2,20,{cpu:true}):null;
   if(!L||L.length<2){
-    openOverlay(`<span class="eyebrow">Order This</span><h2>Need 2 players</h2><p class="score">Scan the join code with your phones${L&&L.length?` (${L.length} in so far)`:""}. CPU players count as players. Up to 10 players.</p><div class="row"><button class="btn" id="otAddCpu">Add a CPU player</button><button class="btn gold" id="otOk">OK</button></div>`);
+    openOverlay(`<span class="eyebrow">Order This</span><h2>Need 2 players</h2><p class="score">Scan the join code with your phones${L&&L.length?` (${L.length} in so far)`:""}. CPU players count as players. Up to 20 players.</p><div class="row"><button class="btn" id="otAddCpu">Add a CPU player</button><button class="btn gold" id="otOk">OK</button></div>`);
     $("otAddCpu").onclick=()=>{window.LINK&&LINK.addCpu&&LINK.addCpu();closeOverlay()};$("otOk").onclick=closeOverlay;return;
   }
-  begin(L.slice(0,10).map((p,i)=>({name:p.name,color:DISTINCT[i%DISTINCT.length],slot:i,pid:p.pid,cpu:!!p.cpu})));
+  begin(L.slice(0,20).map((p,i)=>({name:p.name,color:DISTINCT[i%DISTINCT.length],slot:i,pid:p.pid,cpu:!!p.cpu})));
 }
 function begin(list){
   save();

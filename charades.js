@@ -1,7 +1,7 @@
 /* =================== CHARADES ===================
    One player at a time gets a word or phrase on their phone and acts it out (no talking!).
    Everyone else types their guess on their phone. Faster guesses score more, and the actor scores for each guesser.
-   3 to 10 players. CPU players guess but don't act. */
+   3 to 20 players. CPU players guess but don't act. */
 (function(){
 const CFG={turns:1,secs:60,cats:["Animals","Actions","Movies","Jobs","Phrases","Everyday things"]};
 try{const j=JSON.parse(localStorage.getItem("gn.ch")||"null");if(j)Object.assign(CFG,j);CFG.cats=(CFG.cats||[]).filter(c=>(window.CH_WORDS||{})[c]);if(!CFG.cats.length)CFG.cats=Object.keys(window.CH_WORDS||{})}catch(e){}
@@ -69,7 +69,7 @@ function openSetup(){
       <li>Each turn, one player's phone shows a <b>secret word or phrase</b>. They act it out. <b>No talking, no spelling, no pointing at things!</b></li>
       <li>Everyone else <b>types their guess on their phone</b>.</li>
       <li>The faster you guess, the more you score (up to 150). The actor scores 50 for every player who guesses it.</li>
-      <li>The actor can skip a word if it's too hard. 3 to 10 players, CPU players guess but never act.</li></ul></div>
+      <li>The actor can skip a word if it's too hard. 3 to 20 players, CPU players guess but never act.</li></ul></div>
     <div class="field"><span class="eyebrow">Turns each</span><div class="seg" id="chTurnsSeg"></div></div>
     <div class="field"><span class="eyebrow">Seconds per turn</span><div class="seg" id="chSecsSeg"></div></div>
     <div class="field"><span class="eyebrow">Categories</span><div class="pbgroups" id="chCats"></div></div>
@@ -91,12 +91,12 @@ function endGame(){clearT();CH.phase="idle"}
 const av=p=>{try{return avatarSrc(p.slot)}catch(e){return ""}};
 const chip=p=>`<div class="chp" id="chP${p.slot}" style="--pc:${p.color}"><img alt="" src="${esc(av(p))}" onerror="this.outerHTML='<span class=ini>${esc((p.name||"?").charAt(0).toUpperCase())}</span>'"><span>${E(p.name)}</span><span class="pt"></span></div>`;
 function startGame(){
-  const L=window.LINK&&LINK.pull?LINK.pull(3,10,{cpu:true}):null;
+  const L=window.LINK&&LINK.pull?LINK.pull(3,20,{cpu:true}):null;
   if(!L||L.length<3||!L.some(p=>!p.cpu)){
     openOverlay(`<span class="eyebrow">Charades</span><h2>Need 3 players</h2><p class="score">Scan the join code with your phones${L&&L.length?` (${L.length} in so far)`:""}. At least one real player is needed to act.</p><div class="row"><button class="btn" id="chAddCpu">Add a CPU player</button><button class="btn gold" id="chOk">OK</button></div>`);
     $("chAddCpu").onclick=()=>{window.LINK&&LINK.addCpu&&LINK.addCpu();closeOverlay()};$("chOk").onclick=closeOverlay;return;
   }
-  begin(L.slice(0,10).map((p,i)=>({name:p.name,color:DISTINCT[i%DISTINCT.length],slot:i,pid:p.pid,cpu:!!p.cpu})));
+  begin(L.slice(0,20).map((p,i)=>({name:p.name,color:DISTINCT[i%DISTINCT.length],slot:i,pid:p.pid,cpu:!!p.cpu})));
 }
 function begin(list){
   save();show("ch");

@@ -1,7 +1,7 @@
 /* =================== WORDLE RACE ===================
    Everyone races to solve the same 5-letter word on their own phone (6 guesses). The TV shows every player's board as
    coloured boxes only, so you can see who's close but never the letters. Faster and fewer guesses score more.
-   2 to 10 players. */
+   2 to 20 players. */
 (function(){
 const CFG={rounds:3,secs:90};
 try{const j=JSON.parse(localStorage.getItem("gn.wr")||"null");if(j)Object.assign(CFG,j)}catch(e){}
@@ -81,12 +81,12 @@ const later=(fn,ms)=>{WR.T.push(setTimeout(fn,ms))};
 function endGame(){clearT();WR.phase="idle"}
 const av=p=>{try{return avatarSrc(p.slot)}catch(e){return ""}};
 function startGame(){
-  const L=window.LINK&&LINK.pull?LINK.pull(2,10,{cpu:true}):null;
+  const L=window.LINK&&LINK.pull?LINK.pull(2,20,{cpu:true}):null;
   if(!L||L.length<2){
     openOverlay(`<span class="eyebrow">Wordle Race</span><h2>Need 2 players</h2><p class="score">Scan the join code with your phones${L&&L.length?` (${L.length} in so far)`:""}. CPU players count.</p><div class="row"><button class="btn" id="wrAddCpu">Add a CPU player</button><button class="btn gold" id="wrOk">OK</button></div>`);
     $("wrAddCpu").onclick=()=>{window.LINK&&LINK.addCpu&&LINK.addCpu();closeOverlay()};$("wrOk").onclick=closeOverlay;return;
   }
-  begin(L.slice(0,10).map((p,i)=>({name:p.name,color:DISTINCT[i%DISTINCT.length],slot:i,pid:p.pid,cpu:!!p.cpu})));
+  begin(L.slice(0,20).map((p,i)=>({name:p.name,color:DISTINCT[i%DISTINCT.length],slot:i,pid:p.pid,cpu:!!p.cpu})));
 }
 function begin(list){
   save();show("wr");

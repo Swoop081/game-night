@@ -98,8 +98,8 @@ function openSetup(){
   $("pbBack").onclick=()=>show("hub");
   $("pbStart").onclick=()=>{ac();startGame()};
   $("pbMinus").onclick=()=>{CFG.count=Math.max(1,CFG.count-1);saveCfg();openSetup()};
-  $("pbPlus").onclick=()=>{CFG.count=Math.min(8,CFG.count+1);saveCfg();openSetup()};
-  $("pbMinus").disabled=CFG.count<=1;$("pbPlus").disabled=CFG.count>=8;
+  $("pbPlus").onclick=()=>{CFG.count=Math.min(20,CFG.count+1);saveCfg();openSetup()};
+  $("pbMinus").disabled=CFG.count<=1;$("pbPlus").disabled=CFG.count>=20;
   renderPlayers();show("pbSetup");
 }
 function renderPlayers(){
@@ -151,7 +151,7 @@ function onVoice(texts,final){
 }
 
 async function startGame(){
-  const LL=window.LINK&&LINK.pull&&LINK.pull(1,8);if(LL)CFG.count=LL.length;
+  const LL=window.LINK&&LINK.pull&&LINK.pull(1,20);if(LL)CFG.count=LL.length;
   S.count=CFG.count;ensureSlots();save();saveCfg();
   PB.sim=!!(LL&&LL.length>=2);PB.phase="";
   show("pb");PB.players=[];

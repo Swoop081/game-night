@@ -117,8 +117,8 @@ function openSetup(){
   $("ntBack").onclick=()=>show("hub");
   $("ntStart").onclick=()=>{ac();startGame()};
   $("ntMinus").onclick=()=>{CFG.count=Math.max(1,CFG.count-1);saveCfg();openSetup()};
-  $("ntPlus").onclick=()=>{CFG.count=Math.min(8,CFG.count+1);saveCfg();openSetup()};
-  $("ntMinus").disabled=CFG.count<=1;$("ntPlus").disabled=CFG.count>=8;
+  $("ntPlus").onclick=()=>{CFG.count=Math.min(20,CFG.count+1);saveCfg();openSetup()};
+  $("ntMinus").disabled=CFG.count<=1;$("ntPlus").disabled=CFG.count>=20;
   renderPlayers();show("ntSetup");
 }
 function renderPlayers(){
@@ -207,7 +207,7 @@ function onVoice(texts,final){
 
 /* ---------- game flow ---------- */
 function startGame(){
-  const LL=window.LINK&&LINK.pull&&LINK.pull(1,8);if(LL)CFG.count=LL.length;
+  const LL=window.LINK&&LINK.pull&&LINK.pull(1,20);if(LL)CFG.count=LL.length;
   S.count=CFG.count;ensureSlots();save();saveCfg();
   NT.players=[];for(let i=0;i<CFG.count;i++)NT.players.push({name:(S.names[i]||"").trim()||`Player ${i+1}`,color:S.colors[i],pts:0,slot:i,got:[],pid:(LL&&S.pids&&S.pids[i])||null});
   NT.turn=-1;NT.total=CFG.count*CFG.rounds;NT.used=new Set();

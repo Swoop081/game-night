@@ -1,5 +1,5 @@
 /* =================== BULLSHIT METER ===================
-   3 to 8 players on phones. A very general "how many" question appears. Everyone types their honest answer on their
+   3 to 20 players on phones. A very general "how many" question appears. Everyone types their honest answer on their
    phone, except one randomly chosen player (only they are told) who types a believable lie.
    Then everyone votes for who they think the liar is.
    - If every detective picks the liar: each detective scores 2.
@@ -24,6 +24,8 @@ const css=`
 #bmScore{display:flex;gap:.6vmin;background:#030705;padding:.8vmin 1vmin;flex:none;justify-content:center;flex-wrap:wrap}
 .bmchip{display:flex;align-items:center;gap:1.2vmin;padding:.6vmin 2vmin .6vmin .6vmin;background:color-mix(in srgb,var(--pc) 30%,#030705);flex:1;min-width:0;max-width:25%}
 .bmchip.on{background:var(--pc)}
+#bmScore.many .bmchip{flex:0 0 auto;max-width:none;padding:.3vmin 1.2vmin .3vmin .3vmin;gap:.8vmin;font-size:clamp(.6rem,1.8vmin,1rem)}
+#bmScore.many .bmchip .av{--s:clamp(22px,4vmin,34px)}
 .bmchip .av{--s:clamp(30px,6vmin,52px);border-radius:0;padding:0;background:#fff;box-shadow:none;flex:none}
 .bmchip .av img,.bmchip .av .ini{border-radius:0}
 .bmchip b{font-family:${FONT};letter-spacing:.12em;text-transform:uppercase;font-size:clamp(.65rem,1.6vmin,1rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
@@ -115,6 +117,7 @@ const stage=html=>{$("bmStage").innerHTML=html};
 const clearT=()=>{clearInterval(BM.timer);BM.T.forEach(clearTimeout);BM.T=[]};
 const later=(fn,ms)=>{BM.T.push(setTimeout(fn,ms))};
 function score(){
+  $("bmScore").classList.toggle("many",BM.players.length>10);
   $("bmScore").innerHTML=BM.players.map(p=>{
     const on=(BM.phase==="ask"&&BM.answers[p.pid]!=null)||(BM.phase==="vote"&&BM.votes[p.pid]!=null);
     return `<div class="bmchip${on?" on":""}" style="--pc:${p.color}">${avatarHTML(p,"sm")}<b>${esc(p.name)}</b><span>${p.pts}</span></div>`}).join("");
@@ -127,7 +130,7 @@ function pickQ(){
   const q=fresh[Math.floor(Math.random()*fresh.length)];BM.used.add(QS.indexOf(q));return q;
 }
 function startGame(){
-  const L=window.LINK&&LINK.pull?LINK.pull(3,8,{cpu:true}):null;
+  const L=window.LINK&&LINK.pull?LINK.pull(3,20,{cpu:true}):null;
   if(!L||L.length<3){
     openOverlay(`<span class="eyebrow">Bullshit Meter</span><h2>Need 3 players</h2><p class="score">Scan the join code with your phones${L&&L.length?` (${L.length} in so far)`:""}. CPU players count as players.</p><div class="row"><button class="btn" id="bmAddCpu">Add a CPU player</button><button class="btn gold" id="bmOk">OK</button></div>`);
     $("bmAddCpu").onclick=()=>{window.LINK&&LINK.addCpu&&LINK.addCpu();closeOverlay()};$("bmOk").onclick=closeOverlay;return;
