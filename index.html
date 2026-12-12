@@ -27,7 +27,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--stage);color:var(--ink);font-family:var(--f-body);font-size:16px;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{background:var(--stage);color:var(--ink);font-family:var(--f-body);font-size:1rem;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 input{-webkit-user-select:text;user-select:text}
 #app{position:fixed;top:0;left:0;width:100%;height:100%;overflow:hidden;
   background:var(--stage);background-image:radial-gradient(120% 70% at 50% -10%, #2a2160 0%, transparent 60%),radial-gradient(80% 50% at 50% 110%, #1d1440 0%, transparent 70%)}
@@ -54,7 +54,7 @@ button{cursor:pointer}
 
 /* ---------- HUB ---------- */
 #hub{align-items:center;justify-content:center;gap:clamp(16px,3.5vh,36px);overflow:auto}
-.hubtop{position:absolute;top:max(12px, calc(var(--sa-t) + var(--blur-gap)));right:max(16px, var(--sa-r));display:flex;align-items:center;gap:10px}
+.hubtop{flex-wrap:wrap;justify-content:flex-end;max-width:32vw;position:absolute;top:max(12px, calc(var(--sa-t) + var(--blur-gap)));right:max(16px, var(--sa-r));display:flex;align-items:center;gap:10px}
 .portrait .hubtop{position:static;align-self:flex-end}
 .pill{white-space:nowrap}
 .portrait .game{padding:14px;min-height:0}
@@ -329,7 +329,7 @@ button{cursor:pointer}
 
 <!-- HUB -->
 <section class="screen" id="hub">
-  <div class="hubtop"><span class="eyebrow">Screen</span><div class="seg" id="segScreenHub"></div></div>
+  <div class="hubtop"><span class="eyebrow">Size</span><div class="seg" id="segUiHub"></div><span class="eyebrow">Screen</span><div class="seg" id="segScreenHub"></div></div>
   <div class="marquee"><div class="bulbs"></div><h1>GAME<br>NIGHT</h1></div>
   <p class="tagline">Party quiz games for one screen. Pick a game.</p>
   <div class="games">
@@ -445,7 +445,7 @@ button{cursor:pointer}
 <canvas id="confetti" hidden></canvas>
 </div>
 
-<script src="questions.js?v=98"></script>
+<script src="questions.js?v=99"></script>
 <script>
 /* =================== CATEGORIES =================== */
 const CATS={};
@@ -608,8 +608,17 @@ function applyScreen(){
     app.classList.remove("rot");app.style.width="100%";app.style.height="100%";app.style.transform="";
     ["top","right","bottom","left"].forEach(k=>app.style.setProperty("--sa-"+k[0],sa(k)));
   }
+  applyUi();
   if(!$("floor").hidden&&S.grid)renderFloor();
 }
+/* UI size: scales all rem/em text and buttons. Auto shrinks on small TV screens (1080 tall = 100%). */
+function uiScale(){
+  const p=S.prefs.ui;if(typeof p==="number"&&p>0)return p;
+  if(/GameNightTV/.test(navigator.userAgent)){const H=Math.min(innerWidth,innerHeight);return Math.max(.55,Math.min(1,H/1080))}
+  return 1;
+}
+function applyUi(){document.documentElement.style.fontSize=(16*uiScale()).toFixed(2)+"px"}
+function uiSeg(){const el=$("segUiHub");if(!el)return;seg(el,["auto",1,.85,.7,.55],()=>typeof S.prefs.ui==="number"?S.prefs.ui:"auto",v=>{S.prefs.ui=v==="auto"?null:v;save();applyUi();if(!$("floor").hidden&&S.grid)renderFloor()},v=>v==="auto"?"Auto":Math.round(v*100)+"%")}
 window.addEventListener("resize",applyScreen);
 window.addEventListener("orientationchange",()=>setTimeout(applyScreen,250));
 function screenSeg(el){
@@ -1293,7 +1302,7 @@ function confetti(cols){
 function stopConfetti(){cancelAnimationFrame(confRaf);$("confetti").hidden=true}
 
 /* =================== BOOT =================== */
-load();fixColours();applyScreen();screenSeg($("segScreenHub"));show("hub");
+load();fixColours();applyScreen();screenSeg($("segScreenHub"));uiSeg();show("hub");
 // Back button on the TV remote: close a sheet, or step out to the menu; false means "on the menu already" so the app can exit
 window.__gnBack=()=>{
   if(!$("overlay").hidden){closeOverlay();return true}
@@ -1303,51 +1312,51 @@ window.__gnBack=()=>{
   show("hub");return true;
 };
 // TV app is always landscape: hide every Screen toggle
-if(/GameNightTV/.test(navigator.userAgent))addEventListener("load",()=>document.querySelectorAll('.seg[id*="Screen"]').forEach(e=>{const h=e.closest(".hubtop,.field")||e.parentElement;h.style.display="none"}));
+if(/GameNightTV/.test(navigator.userAgent))addEventListener("load",()=>document.querySelectorAll('.seg[id*="Screen"]').forEach(e=>{if(e.closest(".hubtop")){e.style.display="none";if(e.previousElementSibling)e.previousElementSibling.style.display="none";return}const h=e.closest(".field")||e.parentElement;h.style.display="none"}));
 window.__GN={S,CATS,heardMatches,norm,neighbours,gridDims,applyScreen};
 </script>
-<script src="avatars.js?v=98"></script>
-<script src="prices.js?v=98"></script>
-<script src="comeondown.js?v=98"></script>
-<script src="nameten-data.js?v=98"></script>
-<script src="nameten.js?v=98"></script>
-<script src="feud-data.js?v=98"></script>
-<script src="feud.js?v=98"></script>
-<script src="trivial-data.js?v=98"></script>
-<script src="trivial.js?v=98"></script>
-<script src="picblitz.js?v=98"></script>
-<script src="drawthis.js?v=98"></script>
-<script src="bmdata.js?v=98"></script>
-<script src="bm.js?v=98"></script>
-<script src="the100data.js?v=98"></script>
-<script src="the100data2.js?v=98"></script>
-<script src="the100.js?v=98"></script>
-<script src="orderdata.js?v=98"></script>
-<script src="orderthis.js?v=98"></script>
-<script src="captionthis.js?v=98"></script>
-<script src="charadesdata.js?v=98"></script>
-<script src="charades.js?v=98"></script>
-<script src="wordledata.js?v=98"></script>
-<script src="wordle.js?v=98"></script>
-<script src="gamemusic.js?v=98"></script>
-<script src="setupfit.js?v=98"></script>
-<script src="wheel-data.js?v=98"></script>
-<script src="wheel.js?v=98"></script>
-<script src="showkit.js?v=98"></script>
-<script src="floor-theme.js?v=98"></script>
-<script src="leaderboard.js?v=98"></script>
-<script src="hubsort.js?v=98"></script>
-<script src="link.js?v=98"></script>
-<script src="tongueicons.js?v=98"></script>
-<script src="tongue.js?v=98"></script>
-<script src="companion.js?v=98"></script>
-<script src="floorphone.js?v=98"></script>
-<script src="floordraft.js?v=98"></script>
-<script src="voice.js?v=98"></script>
-<script src="tvlook.js?v=98"></script>
-<script src="photos.js?v=98"></script>
-<script src="gamelook.js?v=98"></script>
-<script src="autoupdate.js?v=98"></script>
-<script src="tvui.js?v=98"></script>
+<script src="avatars.js?v=99"></script>
+<script src="prices.js?v=99"></script>
+<script src="comeondown.js?v=99"></script>
+<script src="nameten-data.js?v=99"></script>
+<script src="nameten.js?v=99"></script>
+<script src="feud-data.js?v=99"></script>
+<script src="feud.js?v=99"></script>
+<script src="trivial-data.js?v=99"></script>
+<script src="trivial.js?v=99"></script>
+<script src="picblitz.js?v=99"></script>
+<script src="drawthis.js?v=99"></script>
+<script src="bmdata.js?v=99"></script>
+<script src="bm.js?v=99"></script>
+<script src="the100data.js?v=99"></script>
+<script src="the100data2.js?v=99"></script>
+<script src="the100.js?v=99"></script>
+<script src="orderdata.js?v=99"></script>
+<script src="orderthis.js?v=99"></script>
+<script src="captionthis.js?v=99"></script>
+<script src="charadesdata.js?v=99"></script>
+<script src="charades.js?v=99"></script>
+<script src="wordledata.js?v=99"></script>
+<script src="wordle.js?v=99"></script>
+<script src="gamemusic.js?v=99"></script>
+<script src="setupfit.js?v=99"></script>
+<script src="wheel-data.js?v=99"></script>
+<script src="wheel.js?v=99"></script>
+<script src="showkit.js?v=99"></script>
+<script src="floor-theme.js?v=99"></script>
+<script src="leaderboard.js?v=99"></script>
+<script src="hubsort.js?v=99"></script>
+<script src="link.js?v=99"></script>
+<script src="tongueicons.js?v=99"></script>
+<script src="tongue.js?v=99"></script>
+<script src="companion.js?v=99"></script>
+<script src="floorphone.js?v=99"></script>
+<script src="floordraft.js?v=99"></script>
+<script src="voice.js?v=99"></script>
+<script src="tvlook.js?v=99"></script>
+<script src="photos.js?v=99"></script>
+<script src="gamelook.js?v=99"></script>
+<script src="autoupdate.js?v=99"></script>
+<script src="tvui.js?v=99"></script>
 </body>
 </html>
