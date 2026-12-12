@@ -18,15 +18,17 @@ const css=`
 #tt .btn.gold,#ttSetup .btn.gold{background:#33d17a;color:#06260f}
 #tt .floorbar{padding:1.2vmin 2vmin;gap:2vmin;flex:none}
 #tt .brand{font-family:${FONT};letter-spacing:.2em;font-size:clamp(.8rem,2vmin,1.2rem)}
-#ttStage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;padding:1vmin 2vmin 2vmin}
-.ttround{font-family:${FONT};font-weight:900;color:#fff;font-size:clamp(2.4rem,11vmin,7rem);line-height:1;letter-spacing:.04em;text-shadow:0 .6vmin 0 rgba(0,0,0,.45)}
-.ttpaper{background:#f6f3ec;padding:2.2vmin;border-radius:1.6vmin;box-shadow:0 2vmin 6vmin rgba(0,0,0,.55);width:min(94vw,calc((100vh - 24vmin) * 1.95))}
-.ttgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vmin}
+#ttStage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4vmin;padding:0 2vmin 3vmin}
+.ttround{font-family:${FONT};font-weight:900;color:#fff;font-size:clamp(2rem,8vmin,5rem);line-height:1;letter-spacing:.04em;text-shadow:0 .6vmin 0 rgba(0,0,0,.45)}
+.ttpaper{background:#f6f3ec;padding:1.6vmin;border-radius:1.6vmin;box-shadow:0 2vmin 6vmin rgba(0,0,0,.55);width:min(92vw,calc((100vh - 34vmin) * 1.9));position:relative}
+.ttgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vmin}
 .ttcell{background:#fff;border:.45vmin solid #222;aspect-ratio:1;display:grid;place-items:center;padding:.8vmin;box-sizing:border-box;position:relative;transition:transform .12s,box-shadow .12s,border-color .12s}
 .ttcell svg{width:100%;height:100%;display:block}
 .ttcell.on{border-color:#22c55e;box-shadow:0 0 0 1vmin #22c55e,0 0 5vmin rgba(34,197,94,.9);transform:scale(1.07);z-index:2}
 .ttcell.past{opacity:.55}
-.ttrow{display:flex;gap:1.4vmin;flex-wrap:wrap;justify-content:center}
+.ttcount{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,10,50,.78);border-radius:1.6vmin;z-index:5;font-family:${FONT};font-weight:900;color:#fff;font-size:clamp(6rem,40vmin,26rem);line-height:1;text-shadow:0 1vmin 0 rgba(0,0,0,.5)}
+.ttcount.go{color:#33d17a}
+.ttrow{display:flex;min-height:clamp(2.6rem,7vmin,4.2rem);align-items:center;gap:1.4vmin;flex-wrap:wrap;justify-content:center}
 .ttsub{font-family:${FONT};font-weight:800;text-transform:uppercase;letter-spacing:.2em;color:#d7c9ff;font-size:clamp(.8rem,2.4vmin,1.4rem)}
 .ttbig{font-family:${FONT};font-weight:900;text-transform:uppercase;color:#fff;font-size:clamp(2rem,9vmin,6rem);line-height:1;text-align:center}
 #playTT{background:linear-gradient(160deg,#4a2a8a,#0a0720)!important;border-color:#33d17a!important}
@@ -120,15 +122,28 @@ function mark(i){
 function run(){
   if(TT.ph!=="ready")return;
   TT.ph="run";TT.idx=-1;
-  const btn=$("ttGo");if(btn)btn.parentElement.innerHTML=`<div class="ttsub">Go!</div>`;
-  sfx("go");
+  const btn=$("ttGo");if(btn)btn.parentElement.innerHTML=`<div class="ttsub">Get ready</div>`;
+  const mult=[1,.7,.6,.5,.5][TT.round]||.5;
+  const pace=CFG.pace*mult;
+  const paper=document.querySelector("#ttStage .ttpaper");
+  const ov=document.createElement("div");ov.className="ttcount";paper.appendChild(ov);
+  let c=3;
+  const tick=()=>{
+    if(TT.ph!=="run")return;
+    if(c>0){ov.textContent=c;ov.className="ttcount";sfx("tick");c--;TT.tm=setTimeout(tick,800);return}
+    ov.textContent="GO!";ov.className="ttcount go";sfx("go");
+    TT.tm=setTimeout(()=>{ov.remove();const r=document.querySelector("#ttStage .ttrow");if(r)r.innerHTML=`<div class="ttsub">Shout it!</div>`;start()},450);
+  };
+  tick();
+  function start(){
   let i=0;
   const step=()=>{
     if(TT.ph!=="run")return;
     if(i>=8){clearInterval(TT.tm);TT.tm=null;mark(-1);document.querySelectorAll(".ttcell").forEach(c=>c.classList.remove("past"));return finish()}
     mark(i);TT.idx=i;i++;
   };
-  TT.tm=setTimeout(function loop(){step();if(TT.ph==="run")TT.tm=setTimeout(loop,CFG.pace*1000)},900);
+  step();if(TT.ph==="run")TT.tm=setTimeout(function loop(){step();if(TT.ph==="run")TT.tm=setTimeout(loop,pace*1000)},pace*1000);
+  }
 }
 function finish(){
   clearTimeout(TT.tm);TT.tm=null;
