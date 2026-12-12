@@ -9,7 +9,7 @@
   const log=L.log||(()=>{});
   const txt=el=>el?String(el.textContent||"").replace(/\s+/g," ").trim():"";
   const vis=el=>!!el&&el.isConnected&&!el.closest("[hidden]");
-  const GAME_IDS=["lg","wl","ss","wr","ch","ct","ot","hl","nt","pb","cd","dt","bm","cr","floor","ff","tp","wf"];
+  const GAME_IDS=["tt","lg","wl","ss","wr","ch","ct","ot","hl","nt","pb","cd","dt","bm","cr","floor","ff","tp","wf"];
   const WIRED={hl:1,nt:1,pb:1,cd:1,tp:1};
   const gameNow=()=>{for(const id of GAME_IDS){const e=$(id);if(e&&!e.hidden)return id}return null};
   const players=g=>{try{if(g==="hl")return HL.players;if(g==="nt")return __NT.NT.players;if(g==="pb")return __PB.PB.players;if(g==="cd")return __CD.CD.players;if(g==="tp")return __TP.TP.players}catch(e){}return null};
@@ -142,6 +142,7 @@
     if(g==="wr"&&window.__WR&&__WR.active()){open().forEach(p=>{const m={k:"scr",...__WR.sceneFor(p)};const s=JSON.stringify(m);if(p.scr===s)return;p.scr=s;L.send(p,m)});return}
     if(g==="tp"&&window.__TP&&__TP.active()){open().forEach(p=>{const m={k:"scr",...__TP.sceneFor(p)};const s=JSON.stringify(m);if(p.scr===s)return;p.scr=s;L.send(p,m)});return}
     if(g==="ss"&&window.__SS&&__SS.active()){open().forEach(p=>{const m={k:"scr",...__SS.sceneFor(p)};const s=JSON.stringify(m);if(p.scr===s)return;p.scr=s;L.send(p,m)});return}
+    if(g==="tt"&&window.__TT&&__TT.active()){open().forEach(p=>{const m={k:"scr",...__TT.sceneFor(p)};const s=JSON.stringify(m);if(p.scr===s)return;p.scr=s;L.send(p,m)});return}
     if(g==="lg"&&window.__LG&&__LG.active()){open().forEach(p=>{const m={k:"scr",...__LG.sceneFor(p)};const s=JSON.stringify(m);if(p.scr===s)return;p.scr=s;L.send(p,m)});return}
     if(g==="wl"&&window.__WL&&__WL.active()){open().forEach(p=>{const m={k:"scr",...__WL.sceneFor(p)};const s=JSON.stringify(m);if(p.scr===s)return;p.scr=s;L.send(p,m)});return}
     if(g==="dt"&&window.__DT){open().forEach(p=>{const m={k:"scr",...__DT.sceneFor(p)};const s=JSON.stringify(m);if(p.scr===s)return;p.scr=s;L.send(p,m)});return}
@@ -180,6 +181,7 @@
     if(window.__WR&&__WR.active()){if(m.k==="act"){try{__WR.act(p,m)}catch(e){log("act error",String(e))}return}if(m.k==="txt"&&__WR.text){try{__WR.text(p,m.v)}catch(e){log("txt error",String(e))}return}return}
     if(window.__TP&&__TP.active()){if(m.k==="act"){try{__TP.act(p,m)}catch(e){log("act error",String(e))}return}if(m.k==="txt"){try{__TP.text(p,m.v)}catch(e){log("txt error",String(e))}return}return}
     if(window.__SS&&__SS.active()){if(m.k==="act"){try{__SS.act(p,m)}catch(e){log("act error",String(e))}return}if(m.k==="txt"&&__SS.text){try{__SS.text(p,m.v)}catch(e){log("txt error",String(e))}return}return}
+    if(window.__TT&&__TT.active()){return}
     if(window.__LG&&__LG.active()){if(m.k==="act"){return}if(m.k==="txt"){try{__LG.text(p,m.v)}catch(e){log("txt error",String(e))}return}return}
     if(window.__WL&&__WL.active()){if(m.k==="act"){try{__WL.act(p,m)}catch(e){log("act error",String(e))}return}if(m.k==="txt"&&__WL.text){try{__WL.text(p,m.v)}catch(e){log("txt error",String(e))}return}return}
     if(window.__BM&&__BM.active()){if(m.k==="act"){try{__BM.act(p,m)}catch(e){log("act error",String(e))}return}if(m.k==="txt"){try{__BM.text(p,m.v)}catch(e){log("txt error",String(e))}return}}
